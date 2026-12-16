@@ -1,11 +1,13 @@
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) throws ReflectiveOperationException {
+    public static void main(String[] args) {
         System.out.println("Практическая работа № 2. Аннотации и Reflection API");
-        try (Scanner scanner = new Scanner(System.in)) {
+        try {
             new MethodInvoker().invokeAnnotated(new ExampleMethods(),
-                    new ConsoleArgumentProvider(scanner), System.out::println);
+                    new ConsoleArgumentProvider(), System.out::println);
+        } catch (ReflectiveOperationException e) {
+            System.err.println("Ошибка вызова метода: " + e.getMessage());
         }
     }
 }
